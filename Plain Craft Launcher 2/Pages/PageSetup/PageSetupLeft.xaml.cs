@@ -147,29 +147,6 @@ public partial class PageSetupLeft
         }
     }
 
-    public static void TryFeedback() // Handles ItemFeedback.Click
-    {
-        ModBase.RunInNewThread(() =>
-        {
-            if (!ModBase.CanFeedback(true))
-                return;
-            switch (ModMain.MyMsgBox(Lang.Text("Setup.Left.Feedback.Message"), Lang.Text("Setup.Left.Feedback.Title"),
-                        Lang.Text("Setup.Left.Feedback.SubmitNew"), Lang.Text("Setup.Left.Feedback.ViewList"), Lang.Text("Common.Action.Cancel")))
-            {
-                case 1:
-                {
-                    ModBase.Feedback();
-                    break;
-                }
-                case 2:
-                {
-                    ModBase.OpenWebsite("https://github.com/PCL-Community/PCL2-CE/issues/");
-                    break;
-                }
-            }
-        });
-    }
-
     public void Refresh(object sender, EventArgs e) // 由边栏按钮匿名调用
     {
         switch (ModBase.Val(((MyIconButton)sender).Tag))
@@ -272,12 +249,6 @@ public partial class PageSetupLeft
                 if (ModMain.frmSetupUpdate is null)
                     ModMain.frmSetupUpdate = new PageSetupUpdate();
                 return ModMain.frmSetupUpdate;
-            }
-            case FormMain.PageSubType.SetupAbout:
-            {
-                if (ModMain.frmSetupAbout is null)
-                    ModMain.frmSetupAbout = new PageSetupAbout();
-                return ModMain.frmSetupAbout;
             }
             case FormMain.PageSubType.SetupLog:
             {
